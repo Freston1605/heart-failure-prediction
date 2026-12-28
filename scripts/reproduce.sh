@@ -39,8 +39,8 @@ PYTHON="$VENV_PATH/bin/python"
 
 PY_VERSION="$("$PYTHON" -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
 case "$PY_VERSION" in
-    3.11|3.12|3.13|3.14) ;;
-    *) echo "FAIL: unsupported Python $PY_VERSION (need 3.11-3.14)." >&2; exit 1 ;;
+    3.12|3.13|3.14) ;;
+    *) echo "FAIL: unsupported Python $PY_VERSION (need 3.12-3.14)." >&2; exit 1 ;;
 esac
 
 "$PYTHON" -m pip install --quiet --upgrade pip

@@ -7,7 +7,7 @@ name = "heart-failure-prediction"
 version = "0.1.0"
 description = "Reproducible heart-failure prediction portfolio on the fedesoriano UCI combined dataset"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { text = "MIT" }
 authors = [{ name = "Franco" }]
 dependencies = [
@@ -25,17 +25,18 @@ dependencies = [
 dev = [
     "pytest==9.1.1",
     "pytest-xdist==3.8.0",
+    "ty==1.5.0",
 ]
 # Experiment tracking and tuning (used from S03 onward)
 ml = [
-    "mlflow==3.16.1",
+    "mlflow==3.18.0",
     "optuna==5.0.0",
     "xgboost==3.4.1",
     "shap==0.52.0",
 ]
 # Dashboard / reporting (used from S04/S07 onward)
 app = [
-    "streamlit==1.65.0",
+    "streamlit==1.69.0",
     "matplotlib==3.11.2",
     "seaborn==0.13.2",
 ]
@@ -48,6 +49,12 @@ where = ["src"]
 
 [tool.setuptools.package-dir]
 "" = "src"
+
+[tool.ty]
+baseline = "ty-baseline.json"
+
+[tool.ty.environment]
+python-version = "3.12"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -168,10 +168,11 @@ def test_ci_has_deploy_manifest_gate_job():
     assert "test" in jobs and "build" in jobs, "existing jobs must remain"
     job = jobs["deploy-manifest"]
     assert job["runs-on"] == "ubuntu-latest"
-    setup = next(s for s in job["steps"] if "setup-python" in str(s.get("uses", "")))
-    assert setup["with"]["cache-dependency-path"] == "app/requirements.txt"
+    setup = next(s for s in job["steps"] if "setup-uv" in str(s.get("uses", "")))
+    assert setup["with"]["python-version"] == "3.12"
     runs = " ".join(str(s.get("run", "")) for s in job["steps"])
-    assert "pip install -r app/requirements.txt" in runs
+    assert "uv pip install" in runs
+    assert "-r app/requirements.txt" in runs
     assert "import shap, streamlit, sklearn, joblib, pandas, numpy, scipy, mlflow" in runs
     assert f"shap.__version__ == '{_pyproject_dep_version('shap')}'" in runs
     # mlflow guard: the manifest must smoke-import + pin-assert mlflow too
