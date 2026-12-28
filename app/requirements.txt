@@ -5,8 +5,8 @@
 # are deliberately NOT listed here — this keeps the free-tier install small
 # and the build fast.
 #
-# Pinned to the versions verified in development (CPython 3.11-style runtime;
-# the app itself requires >=3.11, see pyproject.toml).
+# Pinned to the versions verified in development (CPython 3.12-style runtime;
+# the app itself requires >=3.12, see pyproject.toml).
 numpy==2.5.3
 pandas==3.0.6
 scipy==1.18.1

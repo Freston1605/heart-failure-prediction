@@ -33,32 +33,28 @@ to regenerate the leaderboard with one documented command.
 
 ## Setup
 
-Requires Python >= 3.11 (developed and verified on CPython 3.14).
+Requires Python >= 3.12 (developed and verified on CPython 3.14).
 
-Install the core classical/scikit-learn stack plus test tooling:
+Install the locked toolchain (including test and type-check tooling):
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
+uv sync --extra dev
 ```
 
 Optional groups (used by later slices):
 
 ```bash
-pip install -e ".[ml]"    # mlflow, optuna, xgboost, shap
-pip install -e ".[app]"   # streamlit, matplotlib, seaborn
+uv sync --extra dev --extra ml    # mlflow, optuna, xgboost, shap
+uv sync --extra dev --extra app   # streamlit, matplotlib, seaborn
+uv sync --extra dev --extra ml --extra app
 ```
-
-> `uv` is not installed in this environment; the commands above use the
-> standard-library `venv` + `pip` path. If you have `uv`, `uv sync` works with
-> the same `pyproject.toml`.
 
 ## Verify the environment
 
 ```bash
-pytest                                  # test suite (exit 0)
-python -c "import heart; print(heart.__version__)"
+uv run ty check src app scripts         # type-check gate
+uv run pytest                           # test suite (exit 0)
+uv run python -c "import heart; print(heart.__version__)"
 ```
 
 ## Reproduce the leaderboard from a clean environment
