@@ -12,10 +12,10 @@ license = { text = "MIT" }
 authors = [{ name = "Franco" }]
 dependencies = [
     # Classical / scikit-learn stack (pinned for reproducibility)
-    "numpy==2.5.3",
-    "pandas==3.0.6",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
     "scipy==1.18.1",
-    "scikit-learn==1.9.1",
+    "scikit-learn==1.10.0",
     "imbalanced-learn==0.14.2",
     "joblib==1.6.0",
 ]
@@ -23,16 +23,16 @@ dependencies = [
 [project.optional-dependencies]
 # Test + quality tooling
 dev = [
-    "pytest==9.1.1",
-    "pytest-xdist==3.8.0",
+    "pytest==9.2.0",
+    "pytest-xdist==3.9.0",
     "ty==1.5.0",
 ]
 # Experiment tracking and tuning (used from S03 onward)
 ml = [
-    "mlflow==3.18.0",
-    "optuna==5.0.0",
-    "xgboost==3.4.1",
-    "shap==0.52.0",
+    "mlflow==3.19.0",
+    "optuna==5.1.0",
+    "xgboost==3.5.0",
+    "shap==0.54.1",
 ]
 # Dashboard / reporting (used from S04/S07 onward)
 app = [
