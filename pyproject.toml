@@ -29,7 +29,7 @@ dev = [
 ]
 # Experiment tracking and tuning (used from S03 onward)
 ml = [
-    "mlflow==3.16.1",
+    "mlflow==3.18.0",
     "optuna==5.0.0",
     "xgboost==3.4.1",
     "shap==0.52.0",

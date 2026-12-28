@@ -87,4 +87,4 @@ jobs:
       # manifest without mlflow crashes the deployed app at boot (M007 redeploy
       # 2026-10-13). Assert the manifest's mlflow pin matches pyproject [ml].
       - name: Assert mlflow pin matches pyproject
-        run: .venv-deploy/bin/python -c "import mlflow; assert mlflow.__version__ == '3.16.1', mlflow.__version__"
+        run: .venv-deploy/bin/python -c "import mlflow; assert mlflow.__version__ == '3.18.0', mlflow.__version__"
