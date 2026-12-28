@@ -22,7 +22,7 @@ shap==0.52.0
 # load, so the deployed app cannot boot without it. Pinned to the exact
 # pyproject.toml [ml] version. Added 2026-10-13 after the M007 redeploy
 # crashed with ModuleNotFoundError: mlflow (the manifest had never carried it).
-mlflow==3.16.1
+mlflow==3.18.0
 # heart.tuning.runner (imported by the Runs page's import closure) does
 # `import optuna` at module load, so the deployed app cannot boot without it.
 # Pinned to the exact pyproject [ml] version. Added 2026-10-14 after the live
