@@ -7,25 +7,25 @@
 #
 # Pinned to the versions verified in development (CPython 3.12-style runtime;
 # the app itself requires >=3.12, see pyproject.toml).
-numpy==2.5.3
-pandas==3.0.6
+numpy==2.5.5
+pandas==3.1.2
 scipy==1.18.1
-scikit-learn==1.9.1
+scikit-learn==1.10.0
 joblib==1.6.0
 streamlit==1.69.0
 # SHAP TreeExplainer powers the Predict page's per-patient attribution at
 # request time (M007/S02); pip resolves numba/slicer/tqdm transitively, so
 # this file stays direct-deps only.
-shap==0.52.0
+shap==0.54.1
 # The Predict page's import closure (heart.tracking.mlflow_store via
 # app/lib/runs_view.py and the M002/M006 code path) imports mlflow at module
 # load, so the deployed app cannot boot without it. Pinned to the exact
 # pyproject.toml [ml] version. Added 2026-10-13 after the M007 redeploy
 # crashed with ModuleNotFoundError: mlflow (the manifest had never carried it).
-mlflow==3.18.0
+mlflow==3.19.0
 # heart.tuning.runner (imported by the Runs page's import closure) does
 # `import optuna` at module load, so the deployed app cannot boot without it.
 # Pinned to the exact pyproject [ml] version. Added 2026-10-14 after the live
 # UAT session for M008/S01 found every deployed page rendering the redacted
 # ImportError from runner.py:63 (same bug class as the mlflow crash above).
-optuna==5.0.0
+optuna==5.1.0
