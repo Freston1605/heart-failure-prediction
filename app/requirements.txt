@@ -12,7 +12,7 @@ pandas==3.0.6
 scipy==1.18.1
 scikit-learn==1.9.1
 joblib==1.6.0
-streamlit==1.65.0
+streamlit==1.69.0
 # SHAP TreeExplainer powers the Predict page's per-patient attribution at
 # request time (M007/S02); pip resolves numba/slicer/tqdm transitively, so
 # this file stays direct-deps only.
